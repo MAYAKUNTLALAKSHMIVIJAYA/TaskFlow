@@ -281,3 +281,16 @@ During development in VS Code, the **Code0 VS Code Extension (`frigga.code0`)** 
 - **No Automated Browser/DB Test Suite Included Yet:** End-to-end verification currently relies on the Postman guide and manual checklist in `docs/API_AND_TESTING_GUIDE.md`.
 - **Single-User Personal Workspace:** Tasks are strictly scoped to individual user accounts; team sharing, comments, and file attachments are outside the current scope.
 - **No Email Password Reset:** Password recovery and email verification flows are not implemented in this version.
+
+---
+
+## Deployment
+
+TaskFlow includes production configuration for deploying the backend on **Render** ([render.yaml](render.yaml)) and the frontend on **Vercel** ([client/vercel.json](client/vercel.json)):
+
+1. **Backend (Render Web Service):**
+   - Root Directory: `server` | Build: `npm install` | Start: `npm start` | Health Check: `/api/health`
+   - Environment variables: `MONGO_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN=7d`, `NODE_ENV=production`, `CLIENT_URL=<your-vercel-url>`
+2. **Frontend (Vercel Vite Project):**
+   - Root Directory: `client` | Build: `npm run build` | Output: `dist`
+   - Environment variable: `VITE_API_URL=https://<your-render-service>.onrender.com/api`
