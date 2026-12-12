@@ -275,9 +275,9 @@ Use this checklist to verify each workflow manually and record actual observed r
 | 6 | Task Creation | Create task with title, description, priority, status, due date | Task saved in MongoDB, toast shown, appears in task list | `[x]` (API & Browser) |
 | 7 | Invalid Input | Submit empty title or invalid payload to `POST /api/tasks` | Clean `400` validation error returned | `[x]` (API) |
 | 8 | Task Listing | View `/tasks` with multiple tasks | Only logged-in user's tasks displayed | `[x]` (API & Browser) |
-| 9 | Task Editing | Open Edit Task, modify fields, save | Updated fields persist after page reload | `[x]` (API `PUT`; UI Edit page manual click pending) |
+| 9 | Task Editing | Open Edit Task, modify fields, save | Updated fields persist after page reload | `[x]` (API & Browser) |
 | 10 | Status Update | Change status from task card dropdown and reload page | Status change persists in MongoDB after reload | `[x]` (API & Browser) |
-| 11 | Task Deletion | Delete task via confirmation modal | Task removed from UI and MongoDB | `[x]` (API `DELETE`; UI modal manual click pending) |
+| 11 | Task Deletion | Delete task via confirmation modal | Task removed from UI and MongoDB | `[x]` (API & Browser) |
 | 12 | Search | Search by partial title | Matching tasks shown case-insensitively | `[x]` (API) |
 | 13 | Status Filtering | Filter by Pending, In Progress, Completed | List updates accurately for every status | `[x]` (API) |
 | 14 | Priority Filtering | Filter by Low, Medium, High | List updates immediately to show selected priority | `[x]` (API & Browser) |
