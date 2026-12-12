@@ -2,6 +2,11 @@
 
 TaskFlow is a full-stack MERN (MongoDB, Express.js, React.js, Node.js) web application designed to help individuals organize daily work, prioritize deliverables, monitor task status, and track productivity through a responsive SaaS dashboard.
 
+### Live Deployment
+- **Live Frontend (Vercel):** https://task-flow-nu-five-18.vercel.app
+- **Live Backend API (Render):** https://taskflow-np72.onrender.com/api/health
+- **GitHub Repository:** https://github.com/MAYAKUNTLALAKSHMIVIJAYA/TaskFlow
+
 ---
 
 ## Problem Statement
@@ -286,11 +291,14 @@ During development in VS Code, the **Code0 VS Code Extension (`frigga.code0`)** 
 
 ## Deployment
 
-TaskFlow includes production configuration for deploying the backend on **Render** ([render.yaml](render.yaml)) and the frontend on **Vercel** ([client/vercel.json](client/vercel.json)):
+TaskFlow is deployed using **Vercel** (frontend), **Render** (backend API), and **MongoDB Atlas** (database), with production configuration included in [render.yaml](render.yaml) and [client/vercel.json](client/vercel.json):
+
+- **Live Frontend:** https://task-flow-nu-five-18.vercel.app
+- **Live Backend Health Check:** https://taskflow-np72.onrender.com/api/health
 
 1. **Backend (Render Web Service):**
    - Root Directory: `server` | Build: `npm install` | Start: `npm start` | Health Check: `/api/health`
-   - Environment variables: `MONGO_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN=7d`, `NODE_ENV=production`, `CLIENT_URL=<your-vercel-url>`
+   - Environment variables: `MONGO_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN=7d`, `NODE_ENV=production`, `CLIENT_URL=http://localhost:5173,https://task-flow-nu-five-18.vercel.app`
 2. **Frontend (Vercel Vite Project):**
    - Root Directory: `client` | Build: `npm run build` | Output: `dist`
-   - Environment variable: `VITE_API_URL=https://<your-render-service>.onrender.com/api`
+   - Environment variable: `VITE_API_URL=https://taskflow-np72.onrender.com/api`
